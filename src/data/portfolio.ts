@@ -49,9 +49,9 @@ export const profile = {
   phone: '+63 908 356 7358',
   phoneHref: 'tel:+639083567358',
   availability: 'Open to internships & junior roles',
-  /** Put your CV in /public (e.g. public/resume.pdf) and set this to '/resume.pdf' to show a "Download CV" button. */
+  /** Put your CV in /public (e.g. public/resume.pdf) and set this to 'resume.pdf' (no leading slash) to show a "Download CV" button. */
   resumeUrl: '',
-  /** Put a photo in /public (e.g. public/profile.jpg) and set this to '/profile.jpg' to show your photo instead of the initials badge. */
+  /** Put a photo in /public (e.g. public/profile.jpg) and set this to 'profile.jpg' (no leading slash) to show your photo instead of the initials badge. */
   photoUrl: '',
   /** Add your profile URLs to show them on the site. Empty values are hidden. */
   socials: {
