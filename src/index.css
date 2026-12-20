@@ -1,0 +1,243 @@
+@import "tailwindcss";
+/* Dark / light mode colours live in their own folder: src/theme/theme.css */
+@import "./theme/theme.css";
+
+/* Viewports tall enough for decorative extras (e.g. the hero scroll cue). */
+@custom-variant tall (@media (min-height: 800px));
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* cv05 = lowercase l with a tail, so "Al-Avin" never reads as "AI-Avin". */
+  --font-display--font-feature-settings: "cv05";
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-scroll-dot: scroll-dot 1.9s ease-in-out infinite;
+  --animate-blink: blink 1.05s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--marquee-gap, 1rem))); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Animatable custom property powering the cursor spotlight on clay cards. */
+@property --spot {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--scrollbar);
+  }
+  body {
+    background-color: var(--surface-950);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(139 123 255 / 0.4);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+}
+
+/* ───────────────────────── Clay utilities ───────────────────────── */
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility clay {
+  background-image:
+    radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgb(139 123 255 / calc(var(--spot) * 0.13)), transparent 45%),
+    linear-gradient(150deg, var(--clay-hi), var(--clay-lo));
+  box-shadow: var(--shadow-clay);
+  transition: --spot 0.5s ease;
+
+  &[data-spotlight]:hover {
+    --spot: 1;
+  }
+}
+
+@utility clay-sm {
+  background-image: linear-gradient(150deg, var(--clay-sm-hi), var(--clay-sm-lo));
+  box-shadow: var(--shadow-clay-sm);
+}
+
+@utility clay-inset {
+  background-image: linear-gradient(150deg, var(--clay-inset-hi), var(--clay-inset-lo));
+  box-shadow: var(--shadow-clay-inset);
+}
+
+@utility clay-nav {
+  background-image: linear-gradient(150deg, var(--clay-nav-hi), var(--clay-nav-lo));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow-clay-nav);
+}
+
+@utility clay-violet {
+  background-image: linear-gradient(150deg, #aa9fff 0%, #7c68f7 55%, #5f49e8 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 4px 5px 10px rgb(255 255 255 / 0.28),
+    inset -5px -6px 12px rgb(46 26 150 / 0.6),
+    0 10px 24px rgb(106 84 240 / 0.38);
+}
+@utility clay-cyan {
+  background-image: linear-gradient(150deg, #b0f5ff 0%, #5fdcf5 55%, #22b3d8 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 4px 5px 10px rgb(255 255 255 / 0.3),
+    inset -5px -6px 12px rgb(8 90 130 / 0.5),
+    0 10px 24px rgb(34 179 216 / 0.3);
+}
+@utility clay-pink {
+  background-image: linear-gradient(150deg, #ffc9ea 0%, #ff92cf 55%, #e963b0 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 4px 5px 10px rgb(255 255 255 / 0.3),
+    inset -5px -6px 12px rgb(140 30 95 / 0.45),
+    0 10px 24px rgb(233 99 176 / 0.3);
+}
+@utility clay-amber {
+  background-image: linear-gradient(150deg, #ffe4b0 0%, #ffc670 55%, #f2a443 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 4px 5px 10px rgb(255 255 255 / 0.32),
+    inset -5px -6px 12px rgb(150 80 10 / 0.45),
+    0 10px 24px rgb(242 164 67 / 0.28);
+}
+@utility clay-mint {
+  background-image: linear-gradient(150deg, #b9ffe4 0%, #66f0bb 55%, #2fcf91 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 4px 5px 10px rgb(255 255 255 / 0.3),
+    inset -5px -6px 12px rgb(10 110 70 / 0.45),
+    0 10px 24px rgb(47 207 145 / 0.28);
+}
+
+@utility clay-btn {
+  background-image: linear-gradient(150deg, var(--clay-btn-hi), var(--clay-btn-lo));
+  box-shadow: var(--shadow-clay-sm);
+
+  &:hover {
+    background-image: linear-gradient(150deg, var(--clay-btn-hover-hi), var(--clay-btn-hover-lo));
+  }
+  &:active {
+    box-shadow: var(--shadow-clay-inset);
+  }
+}
+
+@utility clay-btn-primary {
+  background-image: linear-gradient(150deg, #a395ff 0%, #7b66f6 55%, #6450ee 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    inset 5px 6px 12px rgb(255 255 255 / 0.25),
+    inset -6px -7px 14px rgb(46 26 150 / 0.55),
+    0 14px 30px rgb(107 85 242 / 0.42);
+
+  &:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.48),
+      inset 5px 6px 12px rgb(255 255 255 / 0.3),
+      inset -6px -7px 14px rgb(46 26 150 / 0.55),
+      0 18px 40px rgb(107 85 242 / 0.6);
+  }
+  &:active {
+    box-shadow:
+      inset 6px 7px 14px rgb(40 20 140 / 0.6),
+      inset -3px -4px 10px rgb(255 255 255 / 0.2),
+      0 6px 14px rgb(107 85 242 / 0.35);
+  }
+}
+
+@utility gradient-text {
+  background-image: linear-gradient(100deg, var(--color-violet-soft) 0%, var(--color-violet) 40%, var(--color-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  /* Continuous rotation for the hero tech orbits (duration via --orbit-duration). */
+  .orbit-spin {
+    animation: orbit var(--orbit-duration, 60s) linear infinite;
+  }
+
+  /* Infinite sideways scroller (Skills logo strip). */
+  .marquee {
+    display: flex;
+    gap: var(--marquee-gap, 1rem);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    min-width: 100%;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--marquee-gap, 1rem);
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+  /* Projects carousel: cards fade out softly at the left and right edges. */
+  .carousel-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+
+}
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

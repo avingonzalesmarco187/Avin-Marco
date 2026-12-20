@@ -1,0 +1,92 @@
+/*
+  Page background (dark mode)
+  ───────────────────────────
+  Layers (back → front):
+    1. .smoke-bg     – dark gradient with a soft indigo glow at the bottom
+    2. .smoke-flash  – faint light that flashes when lightning strikes
+    3. .smoke-layer  – two faint smoke textures (grey top, violet bottom), drifted by anime.js
+    4. .smoke-bolts  – lightning bolts, drawn in by anime.js
+  Colours are the variables below. Light mode uses src/background-sunny/ instead.
+*/
+
+.smoke-bg {
+  --smoke-top: #141418;
+  --smoke-mid: #07070a;
+  --smoke-bottom: #0e0b2a;
+  --smoke-glow: rgb(90 70 240 / 0.28);
+  --smoke-grey-opacity: 0.16;
+  --smoke-violet-opacity: 0.3;
+  --flash-color: rgb(150 135 255 / 0.12);
+  --bolt-color: rgb(235 232 255 / 0.95);
+  --bolt-glow: rgb(150 130 255 / 0.35);
+}
+.smoke-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background:
+    radial-gradient(60% 45% at 85% 100%, var(--smoke-glow), transparent 70%),
+    linear-gradient(180deg, var(--smoke-top) 0%, var(--smoke-mid) 50%, var(--smoke-bottom) 100%);
+}
+
+.smoke-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(70% 60% at 50% 30%, var(--flash-color), transparent 70%);
+  will-change: opacity;
+}
+
+/* Scroll-parallax wrapper. It is taller than the screen so it can rise without showing an edge. */
+.smoke-depth {
+  position: absolute;
+  inset: 0 0 -25% 0;
+  will-change: transform;
+}
+
+/* A little wider than its wrapper so it can drift sideways without showing an edge. */
+.smoke-layer {
+  position: absolute;
+  inset: -2% -6%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  will-change: transform;
+}
+.smoke-layer--grey {
+  opacity: var(--smoke-grey-opacity);
+}
+.smoke-layer--violet {
+  opacity: var(--smoke-violet-opacity);
+}
+
+.smoke-bolts-depth {
+  position: absolute;
+  inset: 0 0 -20% 0;
+  will-change: transform;
+}
+.smoke-bolts {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.smoke-bolt {
+  opacity: 0; /* anime.js shows each bolt when it strikes */
+}
+.smoke-bolt path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.smoke-bolt-core {
+  stroke: var(--bolt-color);
+  stroke-width: 1.2;
+}
+.smoke-bolt-glow {
+  stroke: var(--bolt-glow);
+  stroke-width: 5;
+}

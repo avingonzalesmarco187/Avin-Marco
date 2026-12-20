@@ -1,0 +1,175 @@
+/*
+  Dark / light mode
+  ─────────────────
+  • Edit the colours for each mode in the two blocks below ("Dark" and "Light").
+  • The toggle button lives in ThemeToggle.tsx; saving the choice in theme.ts.
+  • The page picks the saved choice (or the visitor's system setting) before it
+    first paints — see the small script in index.html.
+*/
+
+/* Colour tokens resolve to per-theme variables (see "Themes" below), so every
+   utility such as bg-space-950 or text-ink switches automatically with data-theme. */
+@theme inline {
+  --color-space-950: var(--surface-950);
+  --color-space-900: var(--surface-900);
+  --color-space-800: var(--surface-800);
+  --color-space-700: var(--surface-700);
+  --color-space-600: var(--surface-600);
+  --color-space-500: var(--surface-500);
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-violet-deep: var(--violet-deep);
+  --color-cyan: var(--cyan);
+  --color-pink: var(--pink);
+  --color-amber: var(--amber);
+  --color-mint: var(--mint);
+  --color-coral: var(--coral);
+
+  /* "white" overlays (bg-white/5, ring-white/10 …) become dark tints in light mode. */
+  --color-white: var(--overlay);
+  /* Text on coloured clay (buttons, badges) — fixed in both themes. */
+  --color-on-accent: #ffffff;
+  --color-on-light: #0a0c12;
+}
+
+/* ───────────────────────── Themes ───────────────────────── */
+/* Dark is the default. [data-theme="dark"] can also be set on any element to keep
+   it dark inside the light theme (e.g. the project screenshots). */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-950: #0a0c12;
+  --surface-900: #0f121a;
+  --surface-800: #151924;
+  --surface-700: #1c2130;
+  --surface-600: #262c3d;
+  --surface-500: #343b50;
+
+  --ink: #eef1f6;
+  --muted: #a5adbd;
+  --subtle: #768095;
+
+  --violet: #8b7bff;
+  --violet-soft: #bcb2ff;
+  --violet-deep: #5a44e6;
+  --cyan: #5fe3ff;
+  --pink: #ff8ccf;
+  --amber: #ffc46e;
+  --mint: #61f0b8;
+  --coral: #ff7a8a;
+  --overlay: #ffffff;
+
+  --clay-hi: #1d2232;
+  --clay-lo: #141824;
+  --clay-sm-hi: #262c3e;
+  --clay-sm-lo: #181c29;
+  --clay-inset-hi: #0b0e15;
+  --clay-inset-lo: #121620;
+  --clay-btn-hi: #282e42;
+  --clay-btn-lo: #1a1e2c;
+  --clay-btn-hover-hi: #30374e;
+  --clay-btn-hover-lo: #1f2434;
+  --clay-nav-hi: rgb(36 41 58 / 0.78);
+  --clay-nav-lo: rgb(21 24 35 / 0.78);
+
+  /* Puffy dark-clay surface: soft top highlight, deep inner shade, long drop shadow. */
+  --shadow-clay:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    inset 10px 12px 24px rgb(175 185 215 / 0.08),
+    inset -12px -14px 26px rgb(3 5 10 / 0.55),
+    22px 26px 50px rgb(0 0 0 / 0.5),
+    -8px -8px 30px rgb(160 170 210 / 0.035);
+  --shadow-clay-sm:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    inset 4px 5px 10px rgb(175 185 215 / 0.11),
+    inset -5px -6px 12px rgb(3 5 10 / 0.55),
+    8px 10px 22px rgb(0 0 0 / 0.42);
+  --shadow-clay-inset:
+    inset 6px 7px 14px rgb(2 4 8 / 0.62),
+    inset -4px -5px 12px rgb(175 185 215 / 0.07);
+  --shadow-clay-nav:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 5px 6px 12px rgb(175 185 215 / 0.08),
+    inset -6px -7px 14px rgb(3 5 10 / 0.5),
+    0 16px 40px rgb(0 0 0 / 0.45);
+
+  --scrollbar: #343b50 #0a0c12;
+}
+
+/* Light theme: soft, airy clay on a cool off-white page. */
+[data-theme="light"] {
+  color-scheme: light;
+  --surface-950: #eef1f7;
+  --surface-900: #e7ebf2;
+  --surface-800: #dfe4ed;
+  --surface-700: #d3d9e4;
+  --surface-600: #c3cad8;
+  --surface-500: #aab3c4;
+
+  --ink: #151a28;
+  --muted: #4b5468;
+  --subtle: #6b7387;
+
+  --violet: #6a55f0;
+  --violet-soft: #5841de;
+  --violet-deep: #4a35c9;
+  --cyan: #0a87a8;
+  --pink: #cf3a86;
+  --amber: #b4640a;
+  --mint: #0a8a5b;
+  --coral: #d9475b;
+  --overlay: #1b2236;
+
+  --clay-hi: #ffffff;
+  --clay-lo: #f1f3f9;
+  --clay-sm-hi: #ffffff;
+  --clay-sm-lo: #eaeef5;
+  --clay-inset-hi: #e3e7ef;
+  --clay-inset-lo: #eef1f6;
+  --clay-btn-hi: #ffffff;
+  --clay-btn-lo: #e9edf4;
+  --clay-btn-hover-hi: #ffffff;
+  --clay-btn-hover-lo: #f1f4f9;
+  --clay-nav-hi: rgb(255 255 255 / 0.8);
+  --clay-nav-lo: rgb(238 241 247 / 0.8);
+
+  --shadow-clay:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 8px 10px 20px rgb(255 255 255 / 0.75),
+    inset -10px -12px 24px rgb(110 122 165 / 0.14),
+    18px 22px 44px rgb(80 92 135 / 0.16),
+    -8px -8px 24px rgb(255 255 255 / 0.8);
+  --shadow-clay-sm:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 3px 4px 8px rgb(255 255 255 / 0.8),
+    inset -4px -5px 10px rgb(110 122 165 / 0.16),
+    6px 8px 18px rgb(80 92 135 / 0.16);
+  --shadow-clay-inset:
+    inset 5px 6px 12px rgb(100 112 155 / 0.18),
+    inset -4px -5px 10px rgb(255 255 255 / 0.9);
+  --shadow-clay-nav:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 4px 5px 10px rgb(255 255 255 / 0.6),
+    inset -5px -6px 12px rgb(110 122 165 / 0.12),
+    0 14px 34px rgb(80 92 135 / 0.16);
+
+  --scrollbar: #b9c1d0 #eef1f7;
+}
+
+/* Islands forced dark inside the light theme still need dark text by default. */
+[data-theme="dark"] {
+  color: var(--ink);
+}
+
+/* Theme switch: a circular reveal driven from JS via the View Transitions API. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+

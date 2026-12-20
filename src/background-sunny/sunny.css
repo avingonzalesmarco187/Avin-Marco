@@ -1,0 +1,91 @@
+/*
+  Sunny page background (light mode)
+  ──────────────────────────────────
+  Layers (back → front):
+    1. .sunny-bg     – sky gradient: soft blue at the top → almost white at the bottom
+    2. .sunny-sun    – sun in the top-right: turning rays, breathing glow, warm core
+    3. .sunny-cloud  – clay clouds drifting across (positions and speeds in SunnyBackground.tsx)
+*/
+
+.sunny-bg {
+  --sky-top: #bcd9fb;
+  --sky-mid: #dcebfc;
+  --sky-bottom: #f4f7fc;
+  --sun-core: #ffd66b;
+  --sun-core-edge: #ffb547;
+  --sun-glow: rgb(255 214 120 / 0.55);
+  --sun-ray: rgb(255 226 150 / 0.22);
+
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+}
+
+/* ── Sun ── */
+.sunny-sun {
+  position: absolute;
+  will-change: transform;
+  top: 6%;
+  right: 7%;
+  width: 150px;
+  height: 150px;
+}
+.sunny-sun > div {
+  position: absolute;
+  border-radius: 50%;
+}
+.sunny-rays {
+  inset: -260%;
+  background: repeating-conic-gradient(from 0deg, var(--sun-ray) 0deg 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+  will-change: transform;
+}
+.sunny-glow {
+  inset: -70%;
+  background: radial-gradient(closest-side, var(--sun-glow), transparent 100%);
+  will-change: transform, opacity;
+}
+.sunny-core {
+  inset: 18%;
+  background: radial-gradient(circle at 38% 34%, #fff6d6 0%, var(--sun-core) 40%, var(--sun-core-edge) 100%);
+  box-shadow:
+    inset -8px -10px 18px rgb(230 140 30 / 0.35),
+    inset 8px 8px 16px rgb(255 255 255 / 0.6),
+    0 0 40px rgb(255 200 90 / 0.6);
+}
+
+/* ── Clouds ── */
+.sunny-cloud {
+  position: absolute;
+  will-change: transform;
+}
+.sunny-cloud-depth,
+.sunny-cloud-depth > div {
+  will-change: transform;
+}
+.sunny-cloud-shape {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 18px rgb(90 120 180 / 0.18));
+}
+
+/* Smaller sun on phones. */
+@media (max-width: 640px) {
+  .sunny-sun {
+    width: 90px;
+    height: 90px;
+    top: 4%;
+    right: 5%;
+  }
+  .sunny-cloud {
+    scale: 0.6;
+    transform-origin: left top;
+  }
+}
