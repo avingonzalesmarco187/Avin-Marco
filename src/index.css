@@ -57,6 +57,18 @@
     -webkit-tap-highlight-color: transparent;
     scrollbar-color: var(--scrollbar);
   }
+
+  /*
+    Fluid scale for laptops and desktops: the whole layout (text, spacing, cards) is sized in rem,
+    so scaling the root font size with the screen width makes every screen from 1024px up show the
+    same wide 1920px design, just proportionally smaller. 16px at 1920px wide, 12.8px at 1536px
+    (a 1920×1080 screen with Windows 125% scaling), never below 12px. Phones and tablets keep 16px.
+  */
+  @media (min-width: 64rem) {
+    html {
+      font-size: clamp(12px, calc(100vw / 120), 16px);
+    }
+  }
   body {
     background-color: var(--surface-950);
     color: var(--ink);
